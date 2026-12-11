@@ -1,0 +1,171 @@
+/* Pantalla de proyección — Alta legibilidad (Loteo Malvinas Argentinas · Zapala) */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body.proyeccion {
+  font-family: var(--fuente);
+  background: var(--fondo);
+  color: var(--azul-osc);
+  display: flex;
+  flex-direction: column;
+}
+body.sin-cursor, body.sin-cursor * { cursor: none !important; }
+
+.barra {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.8vw;
+  padding: 1.2vh 2.2vw;
+  min-height: 11.8vh;
+  background: linear-gradient(95deg, var(--azul) 0%, #244a96 60%, var(--azul) 100%);
+  color: #fff;
+  border-bottom: .7vh solid var(--lima);
+  box-shadow: 0 .5vh 1.6vh rgba(30, 61, 127, .24);
+  z-index: 2;
+}
+.titulos { display: flex; align-items: center; gap: 1.1vw; }
+.barra-islas { height: 6.4vh; width: auto; flex-shrink: 0; opacity: .95; }
+.barra h1 { margin: 0; font-size: 3.6vh; font-weight: 900; letter-spacing: .015em; line-height: 1.05; }
+.barra .sub { font-size: 2.1vh; color: #d3e3fa; margin-top: .3vh; font-weight: 700; }
+
+.indicador { text-align: center; min-width: 22vw; }
+.indicador .mz {
+  display: inline-block;
+  font-size: 5.8vh; font-weight: 900; color: var(--lima); line-height: 1;
+  letter-spacing: .04em; animation: aparecer .45s ease-out;
+}
+.indicador small { display: block; font-size: 2.3vh; font-weight: 700; color: #e4effe; margin-top: .3vh; }
+.indicador .gen { font-size: 3.2vh; font-weight: 800; color: #fff; letter-spacing: .02em; }
+
+.contador { text-align: right; }
+.contador b { font-size: 6.8vh; font-weight: 900; color: var(--lima); line-height: .95; display: inline-block; }
+.contador b.salto { animation: salto .6s cubic-bezier(.2, 1.5, .4, 1); }
+.contador small { display: block; font-size: 2.15vh; font-weight: 700; color: #e4effe; margin-top: .2vh; }
+
+main { flex: 1; display: flex; min-height: 0; }
+.mapa-cont { flex: 1; position: relative; min-width: 0; background: var(--fondo); }
+.mapa { position: absolute; inset: 0; }
+
+.leyenda {
+  position: absolute; left: 1.2vw; bottom: 1.5vh;
+  display: flex; gap: 1.6vw;
+  background: rgba(255, 255, 255, .96); padding: 1vh 1.4vw; border-radius: 1.5vh;
+  border: 2px solid #c9dbec;
+  font-size: 2.15vh; color: var(--azul-osc); font-weight: 700;
+  box-shadow: 0 .3vh 1vh rgba(30, 61, 127, .14);
+}
+.leyenda span { display: inline-flex; align-items: center; gap: .6vw; }
+.leyenda i { width: 2.5vh; height: 2.5vh; border-radius: .6vh; border: 1.5px solid var(--azul); }
+.lg-libre { background: #fff; }
+.lg-com { background: #fff1cc; }
+.lg-sort { background: #b4d8ae; }
+
+.ultimos {
+  width: 26.5vw; max-width: 540px;
+  background: #fff; border-left: 2px solid #d5e3f0;
+  display: flex; flex-direction: column;
+  padding: 1.6vh 1.2vw 1.2vh; overflow: hidden;
+}
+.sin-ultimos .ultimos { display: none; }
+.ultimos h2 {
+  font-size: 2.3vh; text-transform: uppercase; letter-spacing: .09em;
+  color: var(--azul); font-weight: 900; margin: 0 0 1.2vh;
+}
+.ultimos ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.1vh; flex: 1; overflow: hidden; }
+.ultimos li {
+  display: grid; grid-template-columns: 8.8vh 1fr; gap: .25vh 1vw; align-items: center;
+  padding: 1.15vh 1vw; border-radius: 1.6vh; background: var(--fondo); border-left: .85vh solid var(--verde);
+}
+.ultimos li.com { border-left-color: var(--naranja); background: #fff7e6; }
+.ultimos li.nuevo { animation: entrar .55s cubic-bezier(.2, 1.2, .4, 1); }
+.ultimos .ub { grid-row: span 2; text-align: center; font-weight: 800; color: var(--celeste); font-size: 1.5vh; line-height: 1.1; text-transform: uppercase; }
+.ultimos .ub b { display: block; font-size: 3.1vh; color: var(--azul); line-height: 1.05; }
+.ultimos .num { font-weight: 900; font-size: 2.95vh; color: var(--verde-osc); line-height: 1.05; }
+.ultimos li.com .num { color: #9a5800; }
+.ultimos .nom { font-size: 2.35vh; font-weight: 800; color: var(--azul-osc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+.ultimos li.vacio { display: block; color: var(--gris); font-size: 2.2vh; font-weight: 600; border: 0; background: none; padding: 0; }
+
+.pie-marca {
+  margin-top: 1.2vh; padding-top: 1.2vh;
+  border-top: 1.5px solid #e2ecf5;
+  display: flex; justify-content: center; align-items: center;
+}
+.pie-marca svg { height: 5.8vh; width: auto; display: block; }
+
+/* Cartel de resultado — gigante y de máximo contraste */
+.tarjeta {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(18, 35, 76, .66);
+  opacity: 0; pointer-events: none;
+  transition: opacity .28s ease;
+  will-change: opacity;
+}
+.tarjeta.visible { opacity: 1; pointer-events: auto; }
+.tarjeta .caja {
+  background: #fff; border-radius: 4.5vh; overflow: hidden;
+  text-align: center; min-width: 64vw; max-width: 92vw;
+  box-shadow: 0 2.5vh 6vh rgba(15, 30, 68, .45);
+  border-bottom: 1.5vh solid var(--lima);
+  transform: translate3d(0, 4vh, 0) scale(.9);
+  transition: transform .4s cubic-bezier(.2, 1.2, .3, 1);
+  will-change: transform;
+}
+.tarjeta.visible .caja { transform: translate3d(0, 0, 0) scale(1); }
+.tarjeta .t-cab {
+  background: var(--azul); color: #fff;
+  padding: 3vh 5vw 2.6vh;
+  border-bottom: .9vh solid var(--lima);
+}
+.tarjeta.com .t-cab { background: #8f5000; border-bottom-color: #f6c973; }
+.tarjeta .t-cuerpo { padding: 3.5vh 6vw 5vh; }
+.t-ubic { font-size: 5vh; font-weight: 900; color: #fff; letter-spacing: .06em; text-transform: uppercase; }
+.t-com { display: none; margin: 1.2vh auto 0; width: max-content; background: rgba(255, 255, 255, .2); color: #ffe7b3; border: 2px solid rgba(255, 231, 179, .65); border-radius: 3vh; padding: .4vh 2vw; font-weight: 900; font-size: 2.5vh; letter-spacing: .12em; }
+.tarjeta.com .t-com { display: block; }
+.t-check { width: 14.5vh; height: 14.5vh; margin: .5vh auto 1.4vh; display: block; }
+.t-check circle { fill: var(--verde); }
+.t-check path { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 80; stroke-dashoffset: 80; }
+.tarjeta.visible .t-check path { animation: trazo .55s .25s ease-out forwards; }
+.tarjeta.com .t-check circle { fill: var(--naranja); }
+.t-num { font-size: 14.5vh; font-weight: 900; color: var(--azul); line-height: .95; }
+.t-nombre { font-size: 8.2vh; font-weight: 900; color: var(--verde-osc); margin-top: 1.8vh; line-height: 1.08; }
+.tarjeta.com .t-nombre { color: #9a5800; }
+
+/* Pantalla de espera — estilo directo del flyer */
+.espera {
+  position: fixed; inset: 0; z-index: 20;
+  background: var(--fondo); color: var(--azul);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.8vh;
+  text-align: center; overflow: hidden;
+}
+.espera .ola { position: absolute; left: 0; width: 100%; height: 14vh; pointer-events: none; }
+.espera .ola-sup { top: 0; }
+.espera .ola-inf { bottom: 0; height: 16vh; }
+.espera-kicker {
+  font-size: 4vh; font-weight: 800; color: var(--azul); letter-spacing: .12em;
+  border-bottom: 3px solid var(--celeste); padding: 0 1.6vw .4vh;
+}
+.espera-titulo { font-size: 7.5vh; font-weight: 900; line-height: 1; letter-spacing: .02em; }
+.espera-titulo span { display: block; color: var(--celeste); }
+.espera-islas { height: 11.5vh; width: auto; margin: .6vh 0; }
+.espera-pastilla {
+  background: var(--azul); color: #fff; border-radius: 3.2vh;
+  padding: 2.4vh 4.5vw; font-size: 3.1vh; font-weight: 800;
+  box-shadow: 0 1.2vh 3vh rgba(30, 61, 127, .22);
+}
+.espera-pastilla small { display: block; font-size: 2.1vh; font-weight: 500; opacity: .88; margin-top: .6vh; }
+.espera-logo { height: 8.5vh; width: auto; margin-top: 1.6vh; }
+
+.btn-fs {
+  position: fixed; right: 1.5vw; bottom: 2vh; z-index: 30;
+  font: inherit; font-size: 2vh; padding: 1.1vh 1.6vw; border-radius: 1.2vh; border: 0;
+  background: var(--azul); color: #fff; cursor: pointer; box-shadow: 0 .4vh 1.2vh rgba(30, 61, 127, .3);
+  opacity: 0; transition: opacity .3s; pointer-events: none;
+}
+body.mouse-activo .btn-fs { opacity: .94; pointer-events: auto; }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(-1vh); } to { opacity: 1; transform: none; } }
+@keyframes salto { 0% { transform: scale(1.45); } 100% { transform: scale(1); } }
+@keyframes entrar { from { opacity: 0; transform: translateX(4vw); } to { opacity: 1; transform: none; } }
+@keyframes trazo { to { stroke-dashoffset: 0; } }

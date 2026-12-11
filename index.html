@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loteo Malvinas Argentinas — Panel de control</title>
+  <link rel="stylesheet" href="css/comun.css">
+  <link rel="stylesheet" href="css/control.css">
+</head>
+<body class="control">
+  <header class="cabecera">
+    <div class="marca">
+      <div class="logo"><svg data-marca="islas-malvinas" width="26" height="20" style="color:#1e3d7f" aria-hidden="true"></svg></div>
+      <div>
+        <h1>Loteo Malvinas Argentinas</h1>
+        <small>Panel de control · Zapala</small>
+      </div>
+    </div>
+    <div id="avisos" class="avisos"></div>
+    <div class="acciones">
+      <span id="estado-proy" class="estado-proy"><i></i><span>Proyección sin conectar</span></span>
+      <button id="btn-proyeccion" class="btn primario" title="Abre la ventana que se muestra en el proyector o pantalla">📽 Abrir proyección</button>
+      <button id="btn-config" class="btn">⚙ Configuración</button>
+    </div>
+  </header>
+
+  <div class="cuerpo">
+    <aside class="col-izq">
+      <section class="panel resumen">
+        <div class="resumen-num"><b id="res-sorteados">0</b><span>/ <span id="res-meta">300</span> sorteados</span></div>
+        <div class="barra-prog"><i id="res-barra"></i></div>
+        <div class="resumen-det" id="res-det"></div>
+      </section>
+      <section class="panel manzanas">
+        <h2>Manzanas</h2>
+        <div id="lista-manzanas" class="grilla-manzanas"></div>
+      </section>
+    </aside>
+
+    <main class="col-centro">
+      <div class="barra-mapa">
+        <button id="btn-general" class="btn">🗺 Vista general</button>
+        <div id="titulo-vista" class="titulo-vista">Vista general</div>
+        <div id="info-hover" class="info-hover"></div>
+      </div>
+      <div class="mapa-marco">
+        <div id="mapa" class="mapa-control"></div>
+        <div class="leyenda">
+          <span><i class="lg-libre"></i>Disponible</span>
+          <span><i class="lg-com"></i>Comercial</span>
+          <span><i class="lg-sort"></i>Sorteado</span>
+          <span><i class="lg-sort-com"></i>Comercial sorteado</span>
+        </div>
+      </div>
+    </main>
+
+    <aside class="col-der">
+      <section class="panel asignar" id="panel-asignar">
+        <h2>Asignar lote</h2>
+        <div class="fila-sel">
+          <label>Manzana<select id="sel-manzana"></select></label>
+          <label>Lote<select id="sel-lote"></select></label>
+        </div>
+        <div id="estado-lote" class="estado-lote"></div>
+        <label class="lbl-num">N° sorteado
+          <input id="inp-num" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej: 345">
+        </label>
+        <div id="vista-previa" class="vista-previa"></div>
+        <button id="btn-confirmar" class="btn exito grande" disabled>✔ Confirmar asignación <kbd>Enter</kbd></button>
+      </section>
+
+      <section class="panel pestanas">
+        <nav class="tabs">
+          <button data-tab="personas" class="activa">Personas</button>
+          <button data-tab="resultados">Resultados <span id="cant-res" class="chip">0</span></button>
+        </nav>
+        <div id="tab-personas" class="tab-cont">
+          <div class="filtros">
+            <input id="buscar" type="search" placeholder="Buscar por número o nombre…">
+            <select id="filtro">
+              <option value="todos">Todos</option>
+              <option value="pendientes">Sin lote</option>
+              <option value="sorteados">Con lote</option>
+            </select>
+          </div>
+          <div id="cant-personas" class="cant"></div>
+          <div id="lista-personas" class="lista"></div>
+          <form id="form-agregar" class="agregar" autocomplete="off">
+            <input id="ag-num" type="number" min="1" placeholder="N°" required>
+            <input id="ag-nombre" type="text" placeholder="Agregar persona: apellido y nombre" required>
+            <button class="btn" type="submit">＋</button>
+          </form>
+        </div>
+        <div id="tab-resultados" class="tab-cont oculto">
+          <div class="filtros">
+            <button id="btn-deshacer" class="btn">↶ Deshacer último</button>
+            <button id="btn-csv" class="btn">⬇ Exportar CSV</button>
+          </div>
+          <div id="lista-resultados" class="lista"></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <dialog id="dlg-config" class="dialogo">
+    <form method="dialog" class="dlg-cab">
+      <h2>Configuración</h2>
+      <button class="btn icono" value="cerrar" title="Cerrar">✕</button>
+    </form>
+    <div class="dlg-cuerpo">
+      <section>
+        <h3>Presentación</h3>
+        <label>Título<input id="cfg-titulo" type="text"></label>
+        <label>Subtítulo<input id="cfg-subtitulo" type="text"></label>
+        <div class="fila-2">
+          <label>Meta de lotes a sortear<input id="cfg-meta" type="number" min="1"></label>
+          <label>Duración del cartel (segundos)<input id="cfg-duracion" type="number" min="1" max="60"></label>
+        </div>
+        <label class="check"><input id="cfg-tarjeta" type="checkbox"> Mostrar cartel grande en la proyección al asignar cada lote</label>
+        <label class="check"><input id="cfg-ultimos" type="checkbox"> Mostrar el panel "Últimos sorteados" en la proyección</label>
+        <label class="check"><input id="cfg-numeros" type="checkbox"> Dibujar los números de lote (desactivar si el plano ya los trae escritos)</label>
+      </section>
+
+      <section>
+        <h3>Padrón de participantes</h3>
+        <p class="ayuda">Copiá desde Excel las columnas <b>Número</b> y <b>Apellido y nombre</b> (opcional una tercera con <b>DNI</b>) y pegalas acá. También podés elegir un archivo CSV. Las filas de encabezado se ignoran solas.</p>
+        <textarea id="cfg-padron" rows="7" spellcheck="false" placeholder="1	PÉREZ, Juan&#10;2	GÓMEZ, María Laura&#10;…"></textarea>
+        <div class="fila-btn">
+          <label class="btn">📂 Abrir CSV…<input type="file" id="cfg-padron-archivo" accept=".csv,.txt,.tsv" hidden></label>
+          <button id="cfg-padron-aplicar" class="btn primario">Reemplazar padrón</button>
+          <button id="cfg-padron-ejemplo" class="btn">Usar padrón de ejemplo</button>
+        </div>
+        <div id="cfg-padron-info" class="ayuda"></div>
+      </section>
+
+      <section>
+        <h3>Plano</h3>
+        <div id="cfg-plano-info" class="ayuda"></div>
+        <div class="fila-btn">
+          <label class="btn primario">📂 Cargar plano SVG…<input type="file" id="cfg-plano-archivo" accept=".svg,image/svg+xml" hidden></label>
+          <button id="cfg-plano-ejemplo" class="btn">Usar plano de ejemplo</button>
+          <button id="cfg-plano-descargar" class="btn">⬇ Descargar SVG de ejemplo</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>Datos y respaldo</h3>
+        <p class="ayuda">Todo se guarda automáticamente en este navegador. Igualmente conviene descargar un respaldo durante el sorteo.</p>
+        <div class="fila-btn">
+          <button id="cfg-respaldo" class="btn">⬇ Descargar respaldo</button>
+          <label class="btn">⬆ Restaurar respaldo…<input type="file" id="cfg-restaurar" accept=".json" hidden></label>
+          <button id="cfg-csv" class="btn">⬇ Resultados en CSV</button>
+        </div>
+        <div class="fila-btn">
+          <button id="cfg-borrar" class="btn peligro">🗑 Borrar todas las asignaciones</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/marca.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/canal.js"></script>
+  <script src="js/plano-ejemplo.js"></script>
+  <script src="js/plano.js"></script>
+  <script src="js/control.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+/* Estilos compartidos: paleta institucional Loteo Malvinas Argentinas (Zapala) y plano */
+:root {
+  --azul: #1e3d7f;
+  --azul-osc: #233058;
+  --azul2: #2b509e;
+  --celeste: #567aba;
+  --lima: #c2d500;
+  --lima-osc: #93ad2e;
+  --oro: #c2d500;
+  --verde: #31a753;
+  --verde-lote: #73a56b;
+  --verde-osc: #1e7438;
+  --naranja: #e08a00;
+  --rojo: #c8372d;
+  --gris: #546582;
+  --fondo: #eff5f9;
+  --fuente: "Sofia Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.oculto { display: none !important; }
+
+.plano-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--fuente);
+}
+
+/* Lotes */
+.plano-svg .lote.comercial,
+.plano-svg .lote.comercial :is(path, polygon, rect, circle, ellipse) {
+  fill: #fff1cc !important;
+}
+.plano-svg .lote.sorteado,
+.plano-svg .lote.sorteado :is(path, polygon, rect, circle, ellipse) {
+  fill: #b4d8ae !important;
+}
+.plano-svg .lote.sorteado.comercial,
+.plano-svg .lote.sorteado.comercial :is(path, polygon, rect, circle, ellipse) {
+  fill: #f6c973 !important;
+}
+.plano-svg.interactivo .lote { cursor: pointer; pointer-events: all; }
+.plano-svg.interactivo .manzana-borde { cursor: pointer; }
+.plano-svg.interactivo.vista-manzana .lote:hover { opacity: .82; }
+.plano-svg .lote.nuevo { animation: destello .9s ease-in-out 3; }
+@keyframes destello {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .68; }
+}
+
+/* Atenuar lo que no es la manzana enfocada (sin transición masiva en 1000+ nodos) */
+.plano-svg.foco .lote:not(.en-foco) { opacity: .38; }
+.plano-svg.foco .lbl:not(.en-foco) { opacity: .32; }
+
+/* Overlay */
+.plano-overlay { pointer-events: none; }
+.plano-overlay text {
+  font-family: var(--fuente);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.capa-lotes, .capa-manzanas { transition: opacity .25s ease; }
+.vista-general .capa-lotes { opacity: 0; }
+.vista-manzana .capa-manzanas { opacity: 0; }
+
+.lbl-in { transform-box: fill-box; transform-origin: center; }
+.lbl.nuevo .lbl-in { animation: lbl-pop .8s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes lbl-pop {
+  0% { transform: scale(.2); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.lbl-num-lote { fill: #2c4e8f; font-weight: 800; }
+.lbl-com { fill: #9a5800; font-weight: 800; }
+.lbl-lote { fill: #18572b; font-weight: 800; }
+.lbl.sorteado .lbl-lote { fill: #18572b; }
+.lbl-persona { fill: #122449; font-weight: 800; }
+.lbl-nombre { fill: #14223a; font-weight: 700; }
+.lbl-check-fondo { fill: var(--verde); }
+.lbl-check { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+
+.lbl-manzana text { paint-order: stroke; stroke: rgba(255, 255, 255, .94); stroke-linejoin: round; }
+.lm-titulo { fill: var(--celeste); font-weight: 700; }
+.lm-num { fill: var(--azul); font-weight: 800; }
+.lm-prog { fill: var(--gris); font-weight: 600; }
+.lbl-manzana.comercial .lm-titulo, .lbl-manzana.comercial .lm-num { fill: #9a5800; }
+.lbl-manzana.con-avance .lm-prog { fill: var(--verde-osc); font-weight: 700; }
+.lbl-manzana.completa .lm-num { fill: var(--verde-osc); }
+
+/* Resaltado por manzana en vista general */
+.mz-hit { fill: transparent; stroke: transparent; pointer-events: none; }
+.plano-svg.interactivo.vista-general .mz-hit { pointer-events: all; cursor: pointer; }
+.plano-svg.interactivo.vista-general .mz-hit:hover {
+  fill: rgba(30, 61, 127, .12);
+  stroke: var(--lima);
+  stroke-width: 3.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Efectos */
+.capa-efectos { pointer-events: none; }
+.marco-sel {
+  fill: rgba(194, 213, 0, .2);
+  stroke: #1e3d7f;
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 8 5;
+}
+.anillo {
+  fill: none;
+  stroke: #c2d500;
+  stroke-width: 10px;
+  vector-effect: non-scaling-stroke;
+  animation: anillo .9s ease-out 3;
+}
+@keyframes anillo {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}

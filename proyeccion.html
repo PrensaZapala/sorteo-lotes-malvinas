@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loteo Malvinas Argentinas — Proyección</title>
+  <link rel="stylesheet" href="css/comun.css">
+  <link rel="stylesheet" href="css/proyeccion.css">
+</head>
+<body class="proyeccion">
+  <header class="barra">
+    <div class="titulos">
+      <svg class="barra-islas" data-marca="islas-malvinas" style="color:#8eb0e6" aria-hidden="true"></svg>
+      <div>
+        <h1 id="titulo">Loteo Malvinas Argentinas</h1>
+        <div id="subtitulo" class="sub">Municipalidad de Zapala — Sorteo Público</div>
+      </div>
+    </div>
+    <div id="indicador" class="indicador"></div>
+    <div class="contador">
+      <b id="cont-num">0</b>
+      <small>de <span id="cont-meta">300</span> lotes sorteados</small>
+    </div>
+  </header>
+
+  <main>
+    <div class="mapa-cont">
+      <div id="mapa" class="mapa"></div>
+      <div class="leyenda">
+        <span><i class="lg-libre"></i>Disponible</span>
+        <span><i class="lg-com"></i>Comercial</span>
+        <span><i class="lg-sort"></i>Sorteado</span>
+      </div>
+    </div>
+    <aside class="ultimos">
+      <h2>Últimos sorteados</h2>
+      <ol id="lista-ultimos"></ol>
+      <div class="pie-marca">
+        <svg data-marca="logo-zapala" aria-label="Zapala — Haciendo con Vos"></svg>
+      </div>
+    </aside>
+  </main>
+
+  <div id="tarjeta" class="tarjeta">
+    <div class="caja">
+      <div class="t-cab">
+        <div id="t-ubic" class="t-ubic"></div>
+        <div id="t-com" class="t-com">LOTE COMERCIAL</div>
+      </div>
+      <div class="t-cuerpo">
+        <svg class="t-check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M28 52 L44 67 L73 35"/></svg>
+        <div id="t-num" class="t-num"></div>
+        <div id="t-nombre" class="t-nombre"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="espera" class="espera">
+    <svg class="ola ola-sup" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#1e3d7f" d="M0,0 L1440,0 L1440,80 C1180,10 860,5 520,38 C280,62 120,40 0,24 Z"/>
+    </svg>
+    <div class="espera-kicker">LOTEO</div>
+    <div class="espera-titulo">MALVINAS<span>ARGENTINAS</span></div>
+    <svg class="espera-islas" data-marca="islas-malvinas" style="color:#567aba" aria-hidden="true"></svg>
+    <div class="espera-pastilla">
+      Esperando conexión con el panel de control…
+      <small>Esta ventana se abre desde el botón «Abrir proyección» del panel de control.</small>
+    </div>
+    <svg class="espera-logo" data-marca="logo-zapala" aria-label="Zapala — Haciendo con Vos"></svg>
+    <svg class="ola ola-inf" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#c2d500" d="M0,90 C220,35 460,115 760,105 C1060,95 1240,20 1440,58 L1440,140 L0,140 Z"/>
+      <path fill="#1e3d7f" d="M0,78 C280,55 560,122 920,112 C1180,104 1320,62 1440,84 L1440,140 L0,140 Z"/>
+    </svg>
+  </div>
+
+  <button id="btn-fs" class="btn-fs" title="Pantalla completa (doble clic)">⛶ Pantalla completa</button>
+
+  <script src="js/marca.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/canal.js"></script>
+  <script src="js/plano-ejemplo.js"></script>
+  <script src="js/plano.js"></script>
+  <script src="js/proyeccion.js"></script>
+</body>
+</html>
